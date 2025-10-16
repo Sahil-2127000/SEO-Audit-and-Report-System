@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Audit and Report System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins','sans-serif';
+}
+
+.wrapper{
+    background-image: linear-gradient(-45deg, red,rgb(132, 0, 255),red);
+    width: 100%;
+    height: 100vh;
+    background-size: 450% 450%;
+    animation: bg-animation 8s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+@keyframes bg-animation{
+    0%{
+        background-position: 0 0%;
+    }
+    50%{
+        background-position: 0 100%;
+    }
+    100%{
+        background-position: 0 0%;
+    }
+}
+
+    body {
+      font-family: 'Poppins','sans-serif';
+      background-color: #555050;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .heading{
+      color: white;
+    }
+    table {
+      border-collapse: collapse;
+      width: 60%;
+      background: #ffffff3a;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th {
+      background: #ffffff3a;
+      border: 1px solid white;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 18px;
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    td:first-child {
+      font-weight: 500;
+      width: 40%;
+      background: #ffffff3a;
+      border: 1px solid white;
+    }
+    
+    input {
+      width: 95%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .gnt{
+        font-size: large;
+        background: #ffffff3a;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all ease 0.5s;
+        border: 1px solid #ccc;
+    }
+    .gnt:hover{
+      background: #ffffff83;
+      color: #000000;
+    }
+    button a{
+        color: black;
+        text-decoration: none;
+        
+    }
+
+    .a-button{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid white;
+      background: #ffffff92;
+      margin: 0px auto;
+    }
+    td{
+      border: 1px solid white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper" >
+    <h1 class="heading">SEO Audit and Report System</h1>
+    <table id="seoTable">
+      <tr>
+        <th>SEO Methods</th>
+        <th>Analyse</th>
+        <th>Values</th>
+      </tr>
+      <tr>
+        <td>KEYWORD DENSITY</td>
+        <td><button class="a-button"><a href="https://www.seoreviewtools.com/keyword-density-checker/" target="_blank">Analyse </a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+      <tr>
+        <td>PLAGIARISM CHECKER</td>
+        <td><button class="a-button"><a href="https://www.duplichecker.com/" target="_blank">Analyse</a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+      <tr>
+        <td>AI Checker</td>
+        <td><button class="a-button"><a href="https://brandwell.ai/ai-content-detector/" target="_blank">Analyse</a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+      <tr>
+        <td>META TITLE</td>
+        <td><button class="a-button"><a href="https://seranking.com/free-tools/title-description-checker.html" target="_blank">Analyse</a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+      <tr>
+        <td>URL OPTIMISER</td>
+        <td><button class="a-button"><a href="https://www.seobility.net/en/seocheck/check/?url=https%3A%2F%2Fgndec.ac.in%2F&mode=standard" target="_blank">Analyse</a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+      <tr>
+        <td>IMAGE OPTIMISER</td>
+        <td><button class="a-button"><a href="https://webspeedtest.cloudinary.com/" target="_blank">Analyse</a></button></td>
+        <td><input type="text" placeholder=""></td>
+      </tr>
+    </table>
+
+    <button class="gnt">Generate</button>
+  </div>
+
+  <!-- Include jsPDF CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    document.querySelector('.gnt').addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("SEO Analysis Report", 70, 20);
+      doc.setFontSize(12);
+      doc.setFont("helvetica", "normal");
+
+      const table = document.getElementById("seoTable");
+      const rows = table.querySelectorAll("tr");
+      let y = 40;
+
+      // Loop through rows except the header
+      for (let i = 1; i < rows.length; i++) {
+        const cols = rows[i].querySelectorAll("td");
+        const heading = cols[0].innerText.trim();
+        const value = cols[2].querySelector("input").value.trim() || "N/A";
+
+        doc.text(`${heading}: ${value}`, 20, y);
+        y += 10;
+
+        // Create new page if too long
+        if (y > 280) {
+          doc.addPage();
+          y = 20;
+        }
+      }
+
+      // Open PDF in new tab
+      window.open(doc.output('bloburl'), '_blank');
+    });
+  </script>
+
+</body>
+</html>
